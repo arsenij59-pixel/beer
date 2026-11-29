@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Личный кабинет — Кран&Ко</title>
+  <meta name="robots" content="noindex">
+  <meta name="rating" content="adult">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/header.css">
+  <link rel="stylesheet" href="css/sections.css">
+  <link rel="stylesheet" href="css/forms.css">
+  <link rel="stylesheet" href="css/cart.css">
+  <link rel="stylesheet" href="css/contacts-footer.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/age-gate.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="index.html" class="logo">
+        <svg class="logo__icon" viewBox="0 0 40 40" width="40" height="40" aria-hidden="true">
+          <circle cx="20" cy="20" r="18" fill="#1a120b"/>
+          <path d="M14 12h12v4H20v14a4 4 0 0 0 8 0v-4h4v4a8 8 0 0 1-16 0V16h-2z" fill="#d4a017"/>
+        </svg>
+        <span class="logo__text">Кран&Ко</span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Основная навигация">
+        <ul class="nav__list">
+          <li><a href="catalog.html">Каталог</a></li>
+          <li><a href="index.html#delivery">Доставка</a></li>
+          <li><a href="index.html#contact">Контакты</a></li>
+        </ul>
+      </nav>
+      <div class="header__actions">
+        <div class="lang" role="group" aria-label="Язык">
+          <button type="button" class="lang__btn" data-lang-switch="ru">RU</button>
+          <button type="button" class="lang__btn" data-lang-switch="en">EN</button>
+          <button type="button" class="lang__btn" data-lang-switch="be">BE</button>
+        </div>
+        <a href="account.html" class="header__account" id="header-account">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <span data-i18n="header.login">Войти</span>
+        </a>
+        <a href="cart.html" class="cart-badge" aria-label="Корзина">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+            <path d="M3 4h2l2.4 12.2a2 2 0 0 0 2 1.6h7.5a2 2 0 0 0 2-1.6L21 8H6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="10" cy="21" r="1.5" fill="currentColor"/>
+            <circle cx="18" cy="21" r="1.5" fill="currentColor"/>
+          </svg>
+          <span class="cart-badge__count" id="cart-count" hidden>0</span>
+        </a>
+      </div>
+      <button class="header__burger" id="burger" aria-label="Меню" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- AUTH -->
+    <section class="account-section" id="auth-view" hidden>
+      <div class="container account-container">
+        <div class="auth">
+          <div class="auth__head">
+            <h1 class="auth__title">Личный кабинет</h1>
+            <p class="auth__lead">Войдите, чтобы видеть историю заказов и оформлять покупки быстрее.</p>
+          </div>
+
+          <div class="auth__tabs" role="tablist">
+            <button type="button" class="auth__tab is-active" data-tab="login" role="tab" aria-selected="true">Вход</button>
+            <button type="button" class="auth__tab" data-tab="register" role="tab" aria-selected="false">Регистрация</button>
+          </div>
+
+          <form class="auth__form" id="login-form" data-form="login" novalidate>
+            <label class="field">
+              <span>Email</span>
+              <input type="email" name="email" required autocomplete="email">
+            </label>
+            <label class="field">
+              <span>Пароль</span>
+              <input type="password" name="password" required autocomplete="current-password" minlength="6">
+            </label>
+            <button type="submit" class="btn btn--primary btn--block">Войти</button>
+            <p class="form__status" role="status" aria-live="polite"></p>
+          </form>
+
+          <form class="auth__form" id="register-form" data-form="register" hidden novalidate>
+            <label class="field">
+              <span>Имя</span>
+              <input type="text" name="name" required autocomplete="name">
+            </label>
+            <label class="field">
+              <span>Email</span>
+              <input type="email" name="email" required autocomplete="email">
+            </label>
+            <div class="form__row">
+              <label class="field">
+                <span>Пароль</span>
+                <input type="password" name="password" required autocomplete="new-password" minlength="6">
+              </label>
+              <label class="field">
+                <span>Повторите пароль</span>
+                <input type="password" name="password2" required autocomplete="new-password" minlength="6">
+              </label>
+            </div>
+            <button type="submit" class="btn btn--primary btn--block">Зарегистрироваться</button>
+            <p class="form__status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- CABINET -->
+    <section class="account-section" id="cabinet-view" hidden>
+      <div class="container account-container">
+        <div class="cabinet">
+          <header class="cabinet__head">
+            <div>
+              <span class="section__eyebrow">Личный кабинет</span>
+              <h1 class="cabinet__title">
+                <span>Привет,</span>
+                <span id="cabinet-name"></span>!
+              </h1>
+              <p class="cabinet__email" id="cabinet-email"></p>
+            </div>
+            <button type="button" class="btn btn--ghost btn--sm" id="logout-btn">Выйти</button>
+          </header>
+
+          <nav class="cabinet__nav" aria-label="Разделы">
+            <button type="button" class="cabinet__tab is-active" data-cab-tab="orders" aria-selected="true">Мои заказы</button>
+            <button type="button" class="cabinet__tab" data-cab-tab="profile" aria-selected="false">Профиль</button>
+          </nav>
+
+          <div class="cabinet__panel" data-cab-panel="orders">
+            <div class="orders" id="orders-list"></div>
+            <div class="cabinet__empty" id="orders-empty" hidden>
+              <p>Пока нет заказов.</p>
+              <a href="catalog.html" class="btn btn--primary">Выбрать пиво</a>
+            </div>
+          </div>
+
+          <div class="cabinet__panel" data-cab-panel="profile" hidden>
+            <dl class="profile">
+              <div><dt>Имя</dt><dd id="profile-name"></dd></div>
+              <div><dt>Email</dt><dd id="profile-email"></dd></div>
+              <div><dt>Дата регистрации</dt><dd id="profile-since"></dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <a href="index.html" class="logo logo--light">
+          <svg class="logo__icon" viewBox="0 0 40 40" width="32" height="32" aria-hidden="true">
+            <circle cx="20" cy="20" r="18" fill="#fff"/>
+            <path d="M14 12h12v4H20v14a4 4 0 0 0 8 0v-4h4v4a8 8 0 0 1-16 0V16h-2z" fill="#1a120b"/>
+          </svg>
+          <span class="logo__text">Кран&Ко</span>
+        </a>
+        <p>Крафтовое пиво. Цены в BYN.</p>
+        <div class="footer__age">18+</div>
+      </div>
+    </div>
+    <div class="container footer__bottom">
+      <span>© 2026 Кран&Ко. Все цены указаны в BYN.</span>
+      <span>18+</span>
+    </div>
+  </footer>
+
+  <div class="age-gate" id="age-gate" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="age-title">
+    <div class="age-gate__dialog">
+      <div class="age-gate__badge">18+</div>
+      <h2 id="age-title" class="age-gate__title">Вам есть 18 лет?</h2>
+      <p class="age-gate__text">Сайт содержит информацию об алкогольной продукции.</p>
+      <div class="age-gate__actions">
+        <button type="button" class="btn btn--primary btn--block" data-age-yes>Да, мне 18+</button>
+        <button type="button" class="btn btn--ghost btn--block" data-age-no>Нет</button>
+      </div>
+      <p class="age-gate__note">Продажа алкоголя лицам младше 18 лет запрещена.</p>
+    </div>
+  </div>
+
+  <script type="module" src="js/page-account.js"></script>
+</body>
+</html>
