@@ -1,0 +1,121 @@
+.header {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(26, 18, 11, .92);
+  backdrop-filter: saturate(180%) blur(14px);
+  -webkit-backdrop-filter: saturate(180%) blur(14px);
+  border-bottom: 1px solid rgba(212, 160, 23, .15);
+  color: #fff;
+  transition: box-shadow var(--dur);
+}
+.header.is-scrolled { box-shadow: var(--shadow); }
+
+.header__inner {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 20px; height: 76px;
+}
+.logo { display: inline-flex; align-items: center; gap: 12px; font-weight: 800; color: #fff; }
+.logo__text {
+  font-family: var(--font-display);
+  font-size: 26px; letter-spacing: .04em;
+}
+.logo--light .logo__text { color: #fff; }
+
+.nav__list { display: none; gap: 4px; }
+.nav__list a {
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-weight: 600; font-size: 15px;
+  color: rgba(255, 255, 255, .85);
+  transition: background-color var(--dur-fast), color var(--dur-fast);
+}
+.nav__list a:hover { background: rgba(255, 255, 255, .08); color: var(--c-amber); }
+
+.header__actions { display: none; align-items: center; gap: 12px; }
+
+.lang {
+  display: inline-flex; gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .08);
+}
+.lang__btn {
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 12px; font-weight: 700;
+  color: rgba(255, 255, 255, .7);
+  letter-spacing: .04em;
+  transition: background-color var(--dur-fast), color var(--dur-fast);
+}
+.lang__btn:hover { color: var(--c-amber); }
+.lang__btn.is-active { background: var(--c-amber); color: var(--c-dark); }
+
+.header__account {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 8px 14px; border-radius: 999px;
+  font-weight: 600; font-size: 14px;
+  color: rgba(255, 255, 255, .85);
+  transition: background-color var(--dur-fast), color var(--dur-fast);
+}
+.header__account:hover { background: rgba(255, 255, 255, .08); color: var(--c-amber); }
+
+.cart-badge {
+  position: relative;
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px;
+  border-radius: 12px;
+  color: #fff;
+  transition: background-color var(--dur-fast), color var(--dur-fast);
+}
+.cart-badge:hover { background: rgba(255, 255, 255, .08); color: var(--c-amber); }
+.cart-badge__count {
+  position: absolute; top: 2px; right: 2px;
+  min-width: 20px; height: 20px;
+  display: grid; place-items: center;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--c-amber); color: var(--c-dark);
+  font-size: 11px; font-weight: 800;
+  line-height: 1;
+}
+
+.header__burger {
+  display: inline-flex; flex-direction: column; justify-content: center; gap: 5px;
+  width: 44px; height: 44px; padding: 10px;
+  border-radius: 10px;
+}
+.header__burger span {
+  display: block; height: 2px; width: 100%;
+  background: #fff; border-radius: 2px;
+  transition: transform var(--dur) var(--ease), opacity var(--dur);
+}
+.header__burger[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.header__burger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.header__burger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+.nav {
+  position: fixed; inset: 76px 0 auto 0;
+  background: var(--c-dark);
+  padding: 16px var(--gutter) 24px;
+  transform: translateY(-12px);
+  opacity: 0; visibility: hidden;
+  transition: opacity var(--dur), transform var(--dur), visibility var(--dur);
+  border-bottom: 1px solid rgba(212, 160, 23, .2);
+  box-shadow: var(--shadow);
+  z-index: 40;
+}
+.nav.is-open { opacity: 1; visibility: visible; transform: translateY(0); }
+.nav.is-open .nav__list { display: flex; flex-direction: column; gap: 4px; }
+.nav.is-open .nav__list a { color: #fff; }
+
+@media (min-width: 1000px) {
+  .header__inner { height: 84px; }
+  .nav {
+    position: static; inset: auto;
+    background: none; padding: 0;
+    opacity: 1; visibility: visible; transform: none;
+    box-shadow: none; border: none; display: flex;
+  }
+  .nav__list { display: flex !important; flex-direction: row; }
+  .header__actions { display: flex; }
+  .header__burger { display: none; }
+}
