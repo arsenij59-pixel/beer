@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Каталог пива — Кран&Ко | Цены в BYN</title>
+  <meta name="description" content="Каталог разливного пива: лагеры, эли, IPA, стауты, сидры. Цены за литр в BYN. Фильтры по типу, крепости, стране.">
+  <meta name="rating" content="adult">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/header.css">
+  <link rel="stylesheet" href="css/sections.css">
+  <link rel="stylesheet" href="css/cards.css">
+  <link rel="stylesheet" href="css/filters.css">
+  <link rel="stylesheet" href="css/forms.css">
+  <link rel="stylesheet" href="css/cart.css">
+  <link rel="stylesheet" href="css/extras.css">
+  <link rel="stylesheet" href="css/contacts-footer.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/age-gate.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="index.html" class="logo">
+        <svg class="logo__icon" viewBox="0 0 40 40" width="40" height="40" aria-hidden="true">
+          <circle cx="20" cy="20" r="18" fill="#1a120b"/>
+          <path d="M14 12h12v4H20v14a4 4 0 0 0 8 0v-4h4v4a8 8 0 0 1-16 0V16h-2z" fill="#d4a017"/>
+        </svg>
+        <span class="logo__text">Кран&Ко</span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Основная навигация">
+        <ul class="nav__list">
+          <li><a href="catalog.html">Каталог</a></li>
+          <li><a href="index.html#hits">Хиты</a></li>
+          <li><a href="index.html#new">Новинки</a></li>
+          <li><a href="index.html#about">О нас</a></li>
+          <li><a href="index.html#delivery">Доставка</a></li>
+          <li><a href="index.html#contact">Контакты</a></li>
+        </ul>
+      </nav>
+      <div class="header__actions">
+        <div class="lang" role="group" aria-label="Язык">
+          <button type="button" class="lang__btn" data-lang-switch="ru">RU</button>
+          <button type="button" class="lang__btn" data-lang-switch="en">EN</button>
+          <button type="button" class="lang__btn" data-lang-switch="be">BE</button>
+        </div>
+        <a href="account.html" class="header__account" id="header-account">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <span data-i18n="header.login">Войти</span>
+        </a>
+        <a href="cart.html" class="cart-badge" aria-label="Корзина">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+            <path d="M3 4h2l2.4 12.2a2 2 0 0 0 2 1.6h7.5a2 2 0 0 0 2-1.6L21 8H6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="10" cy="21" r="1.5" fill="currentColor"/>
+            <circle cx="18" cy="21" r="1.5" fill="currentColor"/>
+          </svg>
+          <span class="cart-badge__count" id="cart-count" hidden>0</span>
+        </a>
+      </div>
+      <button class="header__burger" id="burger" aria-label="Меню" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <nav class="breadcrumbs container" aria-label="Хлебные крошки">
+      <a href="index.html">Главная</a>
+      <span>/</span>
+      <span>Каталог</span>
+    </nav>
+
+    <section class="section">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <span class="section__eyebrow">Каталог</span>
+            <h1 class="section__title" id="catalog-title">Всё пиво</h1>
+          </div>
+          <span class="catalog__count" id="catalog-count"></span>
+        </div>
+
+        <form class="filters" id="filters" role="search" aria-label="Фильтры каталога">
+          <div class="filters__row">
+            <div class="filters__group">
+              <label for="filters-search" class="filters__label">Поиск</label>
+              <input type="search" id="filters-search" class="filters__search"
+                     placeholder="Название, страна, пивоварня…" autocomplete="off">
+            </div>
+            <div class="filters__group">
+              <label for="filters-country" class="filters__label">Страна</label>
+              <select id="filters-country">
+                <option value="all">Все страны</option>
+              </select>
+            </div>
+            <div class="filters__group">
+              <label for="filters-sort" class="filters__label">Сортировка</label>
+              <select id="filters-sort">
+                <option value="popular">По популярности</option>
+                <option value="price-asc">Сначала дешевле</option>
+                <option value="price-desc">Сначала дороже</option>
+                <option value="abv-asc">Сначала легче</option>
+                <option value="abv-desc">Сначала крепче</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="filters__chips" role="group" aria-label="Тип пива">
+            <button type="button" class="chip is-active" data-type="all">Все</button>
+            <button type="button" class="chip" data-type="Лагер">Лагер</button>
+            <button type="button" class="chip" data-type="Эль">Эль</button>
+            <button type="button" class="chip" data-type="IPA">IPA</button>
+            <button type="button" class="chip" data-type="Стаут">Стаут</button>
+            <button type="button" class="chip" data-type="Пшеничное">Пшеничное</button>
+            <button type="button" class="chip" data-type="Сидр">Сидр</button>
+            <button type="button" class="chip" data-type="Ламбик">Ламбик</button>
+          </div>
+
+          <div class="filters__sliders">
+            <div class="filters__group">
+              <label for="filters-price" class="filters__label">
+                Цена за литр: <span id="price-label">0–30 BYN</span>
+              </label>
+              <input type="range" id="filters-price" min="0" max="30" step="1" value="30">
+            </div>
+            <div class="filters__group">
+              <label for="filters-abv" class="filters__label">
+                Крепость: до <span id="abv-label">10</span>%
+              </label>
+              <input type="range" id="filters-abv" min="3" max="10" step="0.5" value="10">
+            </div>
+            <label class="filters__check">
+              <input type="checkbox" id="filters-instock" checked>
+              <span>Только в наличии</span>
+            </label>
+          </div>
+        </form>
+
+        <div class="grid grid--cards" id="catalog-grid"></div>
+        <p class="catalog__empty" id="catalog-empty" hidden>
+          Ничего не нашлось. Попробуйте изменить фильтры.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <a href="index.html" class="logo logo--light">
+          <svg class="logo__icon" viewBox="0 0 40 40" width="32" height="32" aria-hidden="true">
+            <circle cx="20" cy="20" r="18" fill="#fff"/>
+            <path d="M14 12h12v4H20v14a4 4 0 0 0 8 0v-4h4v4a8 8 0 0 1-16 0V16h-2z" fill="#1a120b"/>
+          </svg>
+          <span class="logo__text">Кран&Ко</span>
+        </a>
+        <p>Крафтовое пиво на кранах с 2017 года. Цены в BYN, доставка по Минску.</p>
+        <div class="footer__age">18+</div>
+      </div>
+      <nav class="footer__nav" aria-label="Футер">
+        <div>
+          <h4>Каталог</h4>
+          <ul>
+            <li><a href="catalog.html?type=Лагер">Лагеры</a></li>
+            <li><a href="catalog.html?type=Эль">Эли</a></li>
+            <li><a href="catalog.html?type=IPA">IPA</a></li>
+            <li><a href="catalog.html?type=Стаут">Стауты</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Компания</h4>
+          <ul>
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="account.html">Личный кабинет</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Правовое</h4>
+          <ul>
+            <li><a href="#">Условия</a></li>
+            <li><a href="#">Конфиденциальность</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <div class="container footer__bottom">
+      <span>© 2026 Кран&Ко. Все цены указаны в BYN.</span>
+      <span>18+</span>
+    </div>
+  </footer>
+
+  <div class="age-gate" id="age-gate" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="age-title">
+    <div class="age-gate__dialog">
+      <div class="age-gate__badge">18+</div>
+      <h2 id="age-title" class="age-gate__title">Вам есть 18 лет?</h2>
+      <p class="age-gate__text">Сайт содержит информацию об алкогольной продукции. Подтвердите, что вы достигли совершеннолетия.</p>
+      <div class="age-gate__actions">
+        <button type="button" class="btn btn--primary btn--block" data-age-yes>Да, мне 18+</button>
+        <button type="button" class="btn btn--ghost btn--block" data-age-no>Нет</button>
+      </div>
+      <p class="age-gate__note">Продажа алкоголя лицам младше 18 лет запрещена.</p>
+    </div>
+  </div>
+
+  <script type="module" src="js/page-catalog.js"></script>
+</body>
+</html>
