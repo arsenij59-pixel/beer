@@ -1,0 +1,136 @@
+.beer-card {
+  display: flex; flex-direction: column;
+  background: var(--c-surface);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+  border: 1px solid var(--c-gray-200);
+  position: relative;
+}
+.beer-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+}
+
+.beer-card__media {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--c-copper), var(--c-dark-2));
+}
+.beer-card__media img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform .7s var(--ease);
+}
+.beer-card:hover .beer-card__media img { transform: scale(1.07); }
+
+.beer-card__badges {
+  position: absolute; top: 12px; left: 12px;
+  display: flex; gap: 6px;
+  z-index: 1;
+}
+.beer-card__badge {
+  font-size: 11px; font-weight: 800;
+  padding: 4px 10px; border-radius: 999px;
+  text-transform: uppercase; letter-spacing: .06em;
+  color: var(--c-dark);
+  background: var(--c-amber);
+}
+.beer-card__badge--new { background: var(--c-forest); color: #fff; }
+.beer-card__badge--hit { background: var(--c-burgundy); color: #fff; }
+.beer-card__badge--sale { background: var(--c-copper); color: #fff; }
+.beer-card__badge--out { background: var(--c-gray-600); color: #fff; }
+
+.beer-card__body {
+  padding: 18px;
+  display: flex; flex-direction: column; gap: 10px;
+  flex: 1;
+}
+.beer-card__meta {
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 13px; color: var(--c-gray-600);
+}
+.beer-card__style { font-weight: 700; color: var(--c-amber); text-transform: uppercase; letter-spacing: .04em; }
+.beer-card__abv {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-weight: 700; color: var(--c-ink);
+  font-size: 13px;
+}
+.beer-card__title {
+  font-family: var(--font-display);
+  font-size: 24px; line-height: 1.05;
+  letter-spacing: .01em;
+  text-transform: uppercase;
+}
+.beer-card__title a { color: inherit; }
+.beer-card__title a:hover { color: var(--c-amber); }
+
+.beer-card__brewery { font-size: 14px; color: var(--c-gray-600); }
+
+.beer-card__footer {
+  margin-top: auto; padding-top: 12px;
+  border-top: 1px dashed var(--c-gray-200);
+  display: flex; align-items: flex-end; justify-content: space-between;
+  gap: 12px;
+}
+.beer-card__price-label {
+  font-size: 11px; color: var(--c-gray-600);
+  text-transform: uppercase; letter-spacing: .06em;
+  font-weight: 600;
+}
+.beer-card__price {
+  font-family: var(--font-display);
+  font-size: 26px; font-weight: 400;
+  color: var(--c-ink);
+  letter-spacing: .02em;
+  line-height: 1;
+}
+.beer-card__price small { font-size: 15px; color: var(--c-gray-600); font-family: var(--font-body); font-weight: 600; }
+.beer-card__btn {
+  padding: 9px 16px; font-size: 13px;
+  border-radius: 999px;
+}
+.beer-card--out { opacity: .75; }
+.beer-card--out .beer-card__btn { background: var(--c-gray-200); color: var(--c-gray-600); box-shadow: none; cursor: not-allowed; }
+
+/* Категории на главной */
+.categories {
+  display: grid; gap: 16px;
+  grid-template-columns: repeat(2, 1fr);
+}
+@media (min-width: 640px) { .categories { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 1000px) { .categories { grid-template-columns: repeat(6, 1fr); } }
+.category {
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 8px; padding: 24px 16px;
+  border-radius: var(--radius);
+  background: var(--c-surface);
+  border: 1px solid var(--c-gray-200);
+  text-align: center;
+  transition: transform var(--dur) var(--ease), border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+.category:hover {
+  transform: translateY(-4px);
+  border-color: var(--c-amber);
+  box-shadow: var(--shadow);
+}
+.category__icon {
+  width: 44px; height: 44px;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  background: var(--c-foam);
+  color: var(--c-amber);
+}
+.category__name {
+  font-family: var(--font-display);
+  font-size: 22px; letter-spacing: .02em;
+  text-transform: uppercase;
+  color: var(--c-ink);
+}
+.category__count {
+  font-size: 13px; color: var(--c-gray-600);
+  font-weight: 600;
+}
