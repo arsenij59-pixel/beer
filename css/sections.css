@@ -1,0 +1,75 @@
+.section { padding: clamp(56px, 8vw, 100px) 0; }
+.section--sand { background: var(--c-foam); }
+.section--dark {
+  background: linear-gradient(135deg, var(--c-dark) 0%, var(--c-dark-2) 100%);
+  color: #fff;
+}
+.section--dark .section__title { color: #fff; }
+.section--dark .section__eyebrow { color: var(--c-amber); }
+
+.section__head {
+  display: flex; flex-wrap: wrap; justify-content: space-between;
+  align-items: end; gap: 16px;
+  margin-bottom: clamp(28px, 4vw, 44px);
+}
+.section__eyebrow {
+  display: inline-block;
+  font-size: 12px; font-weight: 700;
+  letter-spacing: .14em; text-transform: uppercase;
+  color: var(--c-amber);
+  margin-bottom: 10px;
+}
+.section__title {
+  font-family: var(--font-display);
+  font-size: clamp(32px, 5.5vw, 60px);
+  line-height: .98;
+  letter-spacing: .01em;
+  color: var(--c-ink);
+  text-transform: uppercase;
+}
+
+.grid { display: grid; gap: 20px; }
+.grid--cards,
+.grid--reviews,
+.grid--blog { grid-template-columns: 1fr; }
+@media (min-width: 560px) {
+  .grid--cards, .grid--reviews, .grid--blog { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 960px) {
+  .grid--cards { grid-template-columns: repeat(3, 1fr); }
+  .grid--reviews, .grid--blog { grid-template-columns: repeat(3, 1fr); }
+}
+
+.features { display: grid; gap: 20px; grid-template-columns: 1fr; }
+@media (min-width: 640px) { .features { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1000px) { .features { grid-template-columns: repeat(4, 1fr); } }
+
+.feature {
+  background: rgba(255, 255, 255, .06);
+  padding: 26px 22px;
+  border-radius: var(--radius);
+  border: 1px solid rgba(212, 160, 23, .15);
+  transition: transform var(--dur) var(--ease), border-color var(--dur) var(--ease), background-color var(--dur) var(--ease);
+}
+.feature:hover {
+  transform: translateY(-4px);
+  border-color: rgba(212, 160, 23, .4);
+  background: rgba(255, 255, 255, .1);
+}
+.feature__icon {
+  width: 52px; height: 52px;
+  border-radius: 14px;
+  display: grid; place-items: center;
+  background: linear-gradient(135deg, var(--c-amber), var(--c-copper));
+  color: var(--c-dark);
+  margin-bottom: 16px;
+}
+.feature h3 {
+  font-family: var(--font-display);
+  font-size: 24px; letter-spacing: .02em;
+  color: #fff;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+}
+.feature p { color: rgba(255, 255, 255, .78); font-size: 15px; }
+.feature strong { color: var(--c-amber); }
