@@ -1,0 +1,72 @@
+.hero {
+  position: relative;
+  padding: clamp(60px, 10vw, 140px) 0 clamp(60px, 8vw, 110px);
+  color: #fff;
+  overflow: hidden;
+  isolation: isolate;
+  min-height: 78vh;
+  display: flex; align-items: center;
+}
+.hero__bg {
+  position: absolute; inset: 0; z-index: -1;
+  background:
+    linear-gradient(120deg, rgba(26, 18, 11, .88) 0%, rgba(26, 18, 11, .55) 60%, rgba(43, 29, 20, .85) 100%),
+    url('https://images.unsplash.com/photo-1518176258769-f227c798150e?w=1920&q=80') center / cover no-repeat;
+  animation: heroZoom 20s ease-out forwards;
+}
+@keyframes heroZoom {
+  from { transform: scale(1.1); }
+  to   { transform: scale(1); }
+}
+.hero__inner { display: flex; flex-direction: column; gap: 22px; max-width: 780px; }
+.hero__eyebrow {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(212, 160, 23, .16);
+  border: 1px solid rgba(212, 160, 23, .45);
+  color: var(--c-amber);
+  font-size: 12px; font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.hero__title {
+  font-family: var(--font-display);
+  font-size: clamp(56px, 12vw, 120px);
+  line-height: .95;
+  letter-spacing: .01em;
+  text-transform: uppercase;
+}
+.hero__line {
+  display: block;
+  opacity: 0;
+  transform: translateY(24px);
+  animation: lineIn .8s var(--ease) forwards;
+}
+.hero__line:nth-child(1) { animation-delay: .1s; }
+.hero__line:nth-child(2) { animation-delay: .25s; color: var(--c-amber); }
+.hero__line:nth-child(3) { animation-delay: .4s; }
+@keyframes lineIn {
+  to { opacity: 1; transform: translateY(0); }
+}
+.hero__subtitle {
+  max-width: 560px;
+  font-size: clamp(16px, 1.7vw, 19px);
+  color: rgba(255, 255, 255, .85);
+  line-height: 1.55;
+}
+.hero__actions {
+  display: flex; flex-wrap: wrap; gap: 12px;
+  margin-top: 8px;
+}
+.hero__trust {
+  display: flex; flex-wrap: wrap; gap: 12px 32px;
+  margin-top: 12px;
+  font-size: 14px; color: rgba(255, 255, 255, .82);
+}
+.hero__trust strong { color: var(--c-amber); font-weight: 800; }
+.hero__trust li::before {
+  content: "•"; color: var(--c-amber);
+  margin-right: 8px; font-weight: 900;
+}
